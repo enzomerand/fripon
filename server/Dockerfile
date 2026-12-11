@@ -7,7 +7,7 @@
 # The Node image is pinned to an exact version: a rebuild must not move the runtime by itself. Bump it
 # on purpose (security releases: https://nodejs.org/en/about/previous-releases), keep it on 22.x.
 # ---- build: all dependencies, the esbuild bundle, then only the production dependencies ----
-FROM node:22.23.5-bookworm-slim AS build
+FROM node:22.24.0-bookworm-slim AS build
 
 # better-sqlite3 compiles its native module at install when no prebuilt binary matches this Node
 # version (seen with 22.23.4): the toolchain lives in THIS stage only, the runtime stage never needs it.
@@ -30,7 +30,7 @@ COPY server/scripts ./scripts
 RUN npm run build && npm run build:resync && npm run build:setup && npm prune --omit=dev
 
 # ---- runtime: production node_modules + the bundle, nothing else ----
-FROM node:22.23.5-bookworm-slim AS runtime
+FROM node:22.24.0-bookworm-slim AS runtime
 
 ENV NODE_ENV=production \
     DATABASE_PATH=/data/fripon.db
